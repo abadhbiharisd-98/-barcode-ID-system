@@ -12,7 +12,8 @@ DirectorySlash Off
     RewriteCond %{ENV:PROTO} ^$
     RewriteRule ^ - [E=PROTO:http]
 
-    # Smart port-stripping trailing slash rule (avoids :10000 leak on directory access)
+    # Smart port-stripping trailing slash & direct app routing (avoids :10000 leak)
+    RewriteRule ^tracking/tracking/?$ %{ENV:PROTO}://%{HTTP_HOST}/tracking/tracking/login.php [R=302,L]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteCond %{REQUEST_URI} !/$
     RewriteRule ^ %{ENV:PROTO}://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
