@@ -20,11 +20,13 @@ if (!class_exists('Database')) {
         private $lastError;
 
         public function __construct() {
-            $this->host     = $this->envAny(array('DB_SERVER', 'DB_HOST'), 'localhost');
-            $this->port     = (int) $this->envAny(array('DB_PORT'), '3306');
-            $this->username = $this->envAny(array('DB_USERNAME', 'DB_USER'), 'root');
-            $this->password = $this->envAny(array('DB_PASSWORD', 'DB_PASS'), '');
-            $this->database = $this->envAny(array('DB_NAME', 'DB_DATABASE'), 'tracking_db');
+            $uriConfig = $this->parseDatabaseUri($this->envAny(array('DATABASE_URL', 'MYSQL_URL', 'AIVEN_URI'), ''));
+
+            $this->host     = $this->envAny(array('DB_SERVER', 'DB_HOST', 'MYSQL_HOST'), $uriConfig['host'] ?: 'localhost');
+            $this->port     = (int) $this->envAny(array('DB_PORT', 'MYSQL_PORT'), $uriConfig['port'] ?: '3306');
+            $this->username = $this->envAny(array('DB_USERNAME', 'DB_USER', 'MYSQL_USER'), $uriConfig['user'] ?: 'root');
+            $this->password = $this->envAny(array('DB_PASSWORD', 'DB_PASS', 'MYSQL_PASSWORD'), $uriConfig['pass'] ?: '');
+            $this->database = $this->envAny(array('DB_NAME', 'DB_DATABASE', 'MYSQL_DATABASE'), $uriConfig['db'] ?: 'tracking_db');
             $this->sslCa    = $this->env('DB_SSL_CA', '');
             $this->baseUrl  = $this->env('BASE_URL', '');
 
@@ -41,6 +43,33 @@ if (!class_exists('Database')) {
 
             $this->connection = null;
             $this->lastError  = '';
+        }
+
+        private function parseDatabaseUri($uri) {
+            $out = array('host' => '', 'port' => '', 'user' => '', 'pass' => '', 'db' => '');
+            if ($uri === '' || strpos($uri, '://') === false) {
+                return $out;
+            }
+            $parts = @parse_url($uri);
+            if (!is_array($parts)) {
+                return $out;
+            }
+            $out['host'] = $parts['host'] ?? '';
+            $out['port'] = isset($parts['port']) ? (string) $parts['port'] : '';
+            $out['user'] = isset($parts['user']) ? urldecode($parts['user']) : '';
+            $out['pass'] = isset($parts['pass']) ? urldecode($parts['pass']) : '';
+            $out['db']   = isset($parts['path']) ? ltrim($parts['path'], '/') : '';
+            return $out;
+        }
+
+        public function getEnvStatus() {
+            return array(
+                'DB_SERVER'   => $this->envAny(array('DB_SERVER', 'DB_HOST', 'MYSQL_HOST', 'DATABASE_URL'), '') !== '',
+                'DB_PORT'     => $this->envAny(array('DB_PORT', 'MYSQL_PORT', 'DATABASE_URL'), '') !== '',
+                'DB_USERNAME' => $this->envAny(array('DB_USERNAME', 'DB_USER', 'MYSQL_USER', 'DATABASE_URL'), '') !== '',
+                'DB_PASSWORD' => $this->envAny(array('DB_PASSWORD', 'DB_PASS', 'MYSQL_PASSWORD', 'DATABASE_URL'), '') !== '',
+                'DB_NAME'     => $this->envAny(array('DB_NAME', 'DB_DATABASE', 'MYSQL_DATABASE', 'DATABASE_URL'), '') !== '',
+            );
         }
 
         private function envAny($keys, $default = '') {

@@ -144,6 +144,7 @@ function checkDatabaseHealth($conn, $expectedTables) {
 }
 
 $config = isset($dbManager) ? $dbManager->getConfig() : array();
+$envStatus = (isset($dbManager) && method_exists($dbManager, 'getEnvStatus')) ? $dbManager->getEnvStatus() : array();
 $health = checkDatabaseHealth($conn, $expectedTables);
 
 // JSON Health Check endpoint: /db_setup.php?health=1
@@ -158,6 +159,7 @@ if (isset($_GET['health'])) {
         'host' => $config['host'] ?? '',
         'port' => $config['port'] ?? '',
         'database' => $config['database'] ?? '',
+        'env_status' => $envStatus,
         'all_tables_ready' => $health['all_tables_ready'],
         'admin_exists' => $health['admin_exists'],
         'tables' => $health['tables'],
@@ -385,6 +387,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'impor
             <div class="alert alert-err" style="margin-top:14px; margin-bottom:0;">
                 <strong>Connection Error:</strong> <?php echo htmlspecialchars($db_error ?: 'Could not connect to MySQL.'); ?><br>
                 <small>Ensure Render environment variables <code>DB_SERVER</code>, <code>DB_PORT</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>, <code>DB_NAME</code>, and <code>DB_SSL=true</code> are configured.</small>
+                <?php if (!empty($envStatus)): ?>
+                <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;">
+                    <?php foreach ($envStatus as $k => $isSet): ?>
+                        <span class="badge <?php echo $isSet ? 'badge-ok' : 'badge-err'; ?>">
+                            <?php echo htmlspecialchars($k); ?>: <?php echo $isSet ? 'Set' : 'Missing'; ?>
+                        </span>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
 
