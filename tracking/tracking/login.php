@@ -140,6 +140,9 @@ div#login-right::before {
 					location.href ='index.php?page=home';
 				}else if(resp == '2'){
 					location.href ='voting.php';
+				}else if(resp == '-1'){
+					$('#login-form').prepend('<div class="alert alert-danger">Database is not connected or tables are missing. Please click <b>Run 1-Click DB Setup</b> above first.</div>')
+					$('#login-form button').removeAttr('disabled').html('Login');
 				}else{
 					$('#login-form').prepend('<div class="alert alert-danger">Username or password is incorrect.</div>')
 					$('#login-form button').removeAttr('disabled').html('Login');

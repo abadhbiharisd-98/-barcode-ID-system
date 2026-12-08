@@ -36,7 +36,11 @@ class Action {
 
 	public function login() {
 		if (!$this->hasDb()) {
-			return 0;
+			return -1;
+		}
+		$tblChk = $this->db->query("SHOW TABLES LIKE 'users'");
+		if (!$tblChk || !($tblChk instanceof mysqli_result) || $tblChk->num_rows === 0) {
+			return -1;
 		}
 		$username = $this->esc($_POST['username'] ?? '');
 		$password = md5((string) ($_POST['password'] ?? ''));
