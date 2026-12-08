@@ -22,11 +22,11 @@ if (!class_exists('Database')) {
         public function __construct() {
             $uriConfig = $this->parseDatabaseUri($this->envAny(array('DATABASE_URL', 'MYSQL_URL', 'AIVEN_URI'), ''));
 
-            $this->host     = $this->envAny(array('DB_SERVER', 'DB_HOST', 'MYSQL_HOST'), $uriConfig['host'] ?: 'localhost');
-            $this->port     = (int) $this->envAny(array('DB_PORT', 'MYSQL_PORT'), $uriConfig['port'] ?: '3306');
-            $this->username = $this->envAny(array('DB_USERNAME', 'DB_USER', 'MYSQL_USER'), $uriConfig['user'] ?: 'root');
-            $this->password = $this->envAny(array('DB_PASSWORD', 'DB_PASS', 'MYSQL_PASSWORD'), $uriConfig['pass'] ?: '');
-            $this->database = $this->envAny(array('DB_NAME', 'DB_DATABASE', 'MYSQL_DATABASE'), $uriConfig['db'] ?: 'tracking_db');
+            $this->host     = $this->envAny(array('DB_SERVER', 'DB_HOST', 'DB-HOST', 'DB-SERVER', 'MYSQL_HOST'), $uriConfig['host'] ?: 'localhost');
+            $this->port     = (int) $this->envAny(array('DB_PORT', 'DB-PORT', 'MYSQL_PORT'), $uriConfig['port'] ?: '3306');
+            $this->username = $this->envAny(array('DB_USERNAME', 'DB_USER', 'DB-USERNAME', 'DB-USER', 'MYSQL_USER'), $uriConfig['user'] ?: 'root');
+            $this->password = $this->envAny(array('DB_PASSWORD', 'DB_PASS', 'DB-PASSWORD', 'DB-PASS', 'MYSQL_PASSWORD'), $uriConfig['pass'] ?: '');
+            $this->database = $this->envAny(array('DB_NAME', 'DB_DATABASE', 'DB-NAME', 'MYSQL_DATABASE'), $uriConfig['db'] ?: 'tracking_db');
             $this->sslCa    = $this->env('DB_SSL_CA', '');
             $this->baseUrl  = $this->env('BASE_URL', '');
 
@@ -64,11 +64,11 @@ if (!class_exists('Database')) {
 
         public function getEnvStatus() {
             return array(
-                'DB_SERVER'   => $this->envAny(array('DB_SERVER', 'DB_HOST', 'MYSQL_HOST', 'DATABASE_URL'), '') !== '',
-                'DB_PORT'     => $this->envAny(array('DB_PORT', 'MYSQL_PORT', 'DATABASE_URL'), '') !== '',
-                'DB_USERNAME' => $this->envAny(array('DB_USERNAME', 'DB_USER', 'MYSQL_USER', 'DATABASE_URL'), '') !== '',
-                'DB_PASSWORD' => $this->envAny(array('DB_PASSWORD', 'DB_PASS', 'MYSQL_PASSWORD', 'DATABASE_URL'), '') !== '',
-                'DB_NAME'     => $this->envAny(array('DB_NAME', 'DB_DATABASE', 'MYSQL_DATABASE', 'DATABASE_URL'), '') !== '',
+                'DB_SERVER'   => $this->envAny(array('DB_SERVER', 'DB_HOST', 'DB-HOST', 'DB-SERVER', 'MYSQL_HOST', 'DATABASE_URL'), '') !== '',
+                'DB_PORT'     => $this->envAny(array('DB_PORT', 'DB-PORT', 'MYSQL_PORT', 'DATABASE_URL'), '') !== '',
+                'DB_USERNAME' => $this->envAny(array('DB_USERNAME', 'DB_USER', 'DB-USERNAME', 'DB-USER', 'MYSQL_USER', 'DATABASE_URL'), '') !== '',
+                'DB_PASSWORD' => $this->envAny(array('DB_PASSWORD', 'DB_PASS', 'DB-PASSWORD', 'DB-PASS', 'MYSQL_PASSWORD', 'DATABASE_URL'), '') !== '',
+                'DB_NAME'     => $this->envAny(array('DB_NAME', 'DB_DATABASE', 'DB-NAME', 'MYSQL_DATABASE', 'DATABASE_URL'), '') !== '',
             );
         }
 
