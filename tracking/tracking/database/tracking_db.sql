@@ -65,10 +65,10 @@ CREATE TABLE IF NOT EXISTS `person_tracks` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
 
 INSERT IGNORE INTO `person_tracks` (`id`, `person_id`, `establishment_id`, `temperature`, `transaction`, `date_created`) VALUES
-(1, 1, 1, '36.7', '', '2020-10-06 14:59:22'),
-(2, 1, 2, '38.6', '', '2020-10-06 15:46:21'),
-(3, 2, 1, '36.6', '', '2020-10-06 15:46:41'),
-(4, 2, 2, '36.6', '', '2020-10-06 16:00:32');
+(1, 1, 1, '36.7', '', NOW()),
+(2, 1, 2, '38.6', '', NOW()),
+(3, 2, 1, '36.6', '', NOW()),
+(4, 2, 2, '36.6', '', NOW());
 
 -- --------------------------------------------------------
 -- Table structure for table `users`
