@@ -24,7 +24,60 @@ if (!isset($_SESSION['login_id'])) {
 </head>
 <style>
 	body{
-        background: #80808045;
+        background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #ecfeff 100%);
+        min-height: 100vh;
+        font-family: 'Open Sans', sans-serif;
+        color: #1e293b;
+  }
+  nav#sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+    box-shadow: 4px 0 20px rgba(15, 23, 42, 0.14);
+  }
+  nav#sidebar a.nav-item {
+    background-color: transparent !important;
+    border: none !important;
+    border-left: 3px solid transparent !important;
+    color: #cbd5e1 !important;
+    padding: 0.85rem 1.25rem !important;
+    transition: all 0.2s ease;
+    font-weight: 600;
+  }
+  nav#sidebar a.nav-item .icon-field {
+    display: inline-block;
+    width: 24px;
+    color: #38bdf8;
+  }
+  nav#sidebar a.nav-item:hover {
+    background: rgba(56, 189, 248, 0.12) !important;
+    color: #ffffff !important;
+    border-left-color: #38bdf8 !important;
+  }
+  nav#sidebar a.nav-item.active {
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.28) 0%, rgba(37, 99, 235, 0.15) 100%) !important;
+    color: #ffffff !important;
+    border-left-color: #0ea5e9 !important;
+  }
+  main#view-panel {
+    padding: 1.25rem !important;
+  }
+  .card {
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+  .card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    border-top-left-radius: 14px !important;
+    border-top-right-radius: 14px !important;
+    font-weight: 700;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    border: none;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
   }
   .modal-dialog.large {
     width: 80% !important;

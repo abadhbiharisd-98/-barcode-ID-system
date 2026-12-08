@@ -41,43 +41,45 @@ if (isset($conn) && $conn instanceof mysqli && !$conn->connect_errno) {
 	#login-right{
 		position: absolute;
 		right:0;
-		width:40%;
+		width:42%;
 		height: calc(100%);
-		background:white;
+		background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
 		display: flex;
 		align-items: center;
 	}
 	#login-left{
 		position: absolute;
 		left:0;
-		width:60%;
+		width:58%;
 		height: calc(100%);
-		background:#59b6ec61;
+		background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(14, 116, 144, 0.65) 100%), url('assets/img/home-banner.jpg') center center / cover no-repeat;
 		display: flex;
+		flex-direction: column;
+		justify-content: center;
 		align-items: center;
-		
+		text-align: center;
+		color: #ffffff;
+		padding: 2rem;
 	}
 	#login-right .card{
 		margin: auto;
-		z-index: 1
+		z-index: 1;
+		border-radius: 14px;
+		border: none;
+		box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
 	}
 	.logo {
-    margin: auto;
-    font-size: 8rem;
-    background: white;
-    padding: .5em 0.7em;
-    border-radius: 50% 50%;
-    color: #000000b3;
+    margin: 0 auto 1rem;
+    font-size: 3.5rem;
+    background: rgba(14, 165, 233, 0.2);
+    border: 2px solid rgba(56, 189, 248, 0.6);
+    padding: 0.45em 0.6em;
+    border-radius: 50%;
+    color: #38bdf8;
     z-index: 10;
 }
 div#login-right::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc(100%);
-    height: calc(100%);
-    background: #000000e0;
+    display: none;
 }
 
 </style>
@@ -87,7 +89,9 @@ div#login-right::before {
 
   <main id="main" class=" bg-dark">
   		<div id="login-left">
-  			<div class="logo"><span class="fa fa-search"></span></div>
+  			<div class="logo"><span class="fa fa-qrcode"></span></div>
+  			<h2 class="font-weight-bold text-white mb-2">Barcode ID Tracking System</h2>
+  			<p class="mb-0" style="color:#e2e8f0;max-width:420px;">Smart Establishment Check-In, Temperature Monitoring &amp; Cloud Barcode Verification</p>
   		</div>
 
   		<div id="login-right">
