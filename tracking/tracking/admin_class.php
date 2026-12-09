@@ -42,7 +42,7 @@ class Action {
 		if (!$tblChk || !($tblChk instanceof mysqli_result) || $tblChk->num_rows === 0) {
 			return -1;
 		}
-		$username = $this->esc($_POST['username'] ?? '');
+		$username = $this->esc(trim((string) ($_POST['username'] ?? '')));
 		$password = md5((string) ($_POST['password'] ?? ''));
 		$qry = $this->db->query("SELECT * FROM users WHERE username = '" . $username . "' AND password = '" . $password . "' LIMIT 1");
 		if ($qry && $qry instanceof mysqli_result && $qry->num_rows > 0) {
@@ -74,7 +74,7 @@ class Action {
 		}
 		$id = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : 0;
 		$name = $this->esc($_POST['name'] ?? '');
-		$username = $this->esc($_POST['username'] ?? '');
+		$username = $this->esc(trim((string) ($_POST['username'] ?? '')));
 		$password = (string) ($_POST['password'] ?? '');
 		$type = isset($_POST['type']) ? (int) $_POST['type'] : 2;
 		$establishment_id = ($type === 1) ? 0 : (int) ($_POST['establishment_id'] ?? 0);

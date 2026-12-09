@@ -109,7 +109,12 @@ div#login-right::before {
   						</div>
   						<div class="form-group">
   							<label for="password" class="control-label">Password</label>
-  							<input type="password" id="password" name="password" class="form-control">
+  							<div class="input-group">
+  								<input type="password" id="password" name="password" class="form-control" autocomplete="current-password">
+  								<div class="input-group-append">
+  									<button class="btn btn-outline-secondary btn-sm px-3" type="button" id="toggle-password" title="Show/Hide Password">Show</button>
+  								</div>
+  							</div>
   						</div>
   						<center><button class="btn-sm btn-block btn-wave col-md-4 btn-primary">Login</button></center>
   					</form>
@@ -125,6 +130,12 @@ div#login-right::before {
 
 </body>
 <script>
+	$('#toggle-password').on('click', function(){
+		var $pwd = $('#password');
+		var isPwd = $pwd.attr('type') === 'password';
+		$pwd.attr('type', isPwd ? 'text' : 'password');
+		$(this).text(isPwd ? 'Hide' : 'Show');
+	});
 	$('#login-form').submit(function(e){
 		e.preventDefault()
 		$('#login-form button').attr('disabled',true).html('Logging in...');
